@@ -41,7 +41,13 @@ test('built pages work with the Firebase script policy', () => {
   const { hosting } = JSON.parse(readFileSync(new URL('../firebase.json', import.meta.url)));
   const csp = hosting.headers.find(rule => rule.source === '**').headers
     .find(header => header.key === 'Content-Security-Policy').value;
-  assert.ok(csp.includes("script-src 'self' https://plausible.io/js/script.js;"));
+  // Cloudflare injects an integrity-checked beacon into HTML on the custom domain.
+  // Allow its exact path and versioned subpaths without trusting the entire origin.
+  const beacon = 'https://static.cloudflareinsights.com/beacon.min.js';
+  const scripts = csp.split(';').map(item => item.trim()).find(item => item.startsWith('script-src '));
+  assert.deepEqual(scripts.split(/\s+/).slice(1), [
+    "'self'", 'https://plausible.io/js/script.js', beacon, beacon + '/',
+  ]);
   assert.ok(csp.includes("frame-ancestors 'none'"));
   const allowed = new Set(['/theme.js', 'https://plausible.io/js/script.js']);
   for (const name of pages) {

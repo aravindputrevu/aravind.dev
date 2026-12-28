@@ -31,9 +31,9 @@ const sortedPresentations = allPresentations.sort((a, b) => {
         {sortedGuides.map((item) => (
           <li>
             <span class="item-date">
-              {item.data.date ? item.data.date.getFullYear() : '—'}
+              {item.data.date ? item.data.date.getUTCFullYear() : '—'}
             </span>
-            <a href={`/${item.slug}`}>{item.data.title}</a>
+            <a href={`/${item.id}`}>{item.data.title}</a>
           </li>
         ))}
       </ul>
@@ -46,9 +46,9 @@ const sortedPresentations = allPresentations.sort((a, b) => {
         {sortedPresentations.map((item) => (
           <li>
             <span class="item-date">
-              {item.data.date ? item.data.date.getFullYear() : '—'}
+              {item.data.date ? item.data.date.getUTCFullYear() : '—'}
             </span>
-            <a href={`/${item.slug}`}>{item.data.title}</a>
+            <a href={`/${item.id}`}>{item.data.title}</a>
           </li>
         ))}
       </ul>

@@ -2,36 +2,36 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const allPosts = await getCollection('posts', ({ data }) => {
-  return !data.hidden;
-});
-
-const sortedPosts = allPosts.sort((a, b) => {
-  return b.data.date.getTime() - a.data.date.getTime();
-});
-
+const posts = await getCollection('posts', ({ data }) => !data.hidden);
+posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
-<BaseLayout>
+<BaseLayout description="Aravind Putrevu on developer tools, open source, product and tech policy.">
   <div class="home">
-    <p class="intro">
-      I believe technology can change lives. Currently, growing CodeRabbit from early traction to market leadership. Previously developer advocacy at Elastic and engineering at McAfee.
-    </p>
+    <header class="intro">
+      <img src="/images/aravind-2020.jpg" alt="" width="500" height="333" />
+      <h1>Aravind Putrevu</h1>
+      <p>I believe technology can change lives. Currently, growing CodeRabbit from early traction to market leadership. Previously developer advocacy at Elastic and engineering at McAfee.</p>
+      <div class="links">
+        <a href="https://www.devshorts.in">Dev Shorts</a>
+        <a href="https://github.com/aravindputrevu">GitHub</a>
+        <a href="https://twitter.com/aravindputrevu">Twitter</a>
+        <a href="/about">About</a>
+      </div>
+    </header>
 
-    <p class="links">
-      <a href="https://twitter.com/aravindputrevu">Twitter</a> ·
-      <a href="https://github.com/aravindputrevu">GitHub</a> ·
-      <a href="/about">About</a>
-    </p>
-
-    <section class="writing">
-      <h2>Writing</h2>
-
+    <section aria-labelledby="writing">
+      <div class="heading">
+        <h2 id="writing">Writing</h2>
+        <a href="/rss.xml">RSS feed</a>
+      </div>
       <ul class="posts">
-        {sortedPosts.map((post) => (
+        {posts.map(({ id, data }) => (
           <li>
-            <a href={`/${post.slug}`}>{post.data.title}</a>
-            <span class="year">{post.data.date.getFullYear()}</span>
+            <a href={`/${id}`}>
+              <span>{data.title}</span>
+              <time datetime={data.date.toISOString().slice(0, 10)}>{data.date.getUTCFullYear()}</time>
+            </a>
           </li>
         ))}
       </ul>
@@ -40,109 +40,68 @@ const sortedPosts = allPosts.sort((a, b) => {
 </BaseLayout>
 
 <style>
-  .home {
-    max-width: 600px;
-    padding: 2rem 1.5rem 0;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
+  .home { max-width: var(--page-width); margin: auto; }
   .intro {
-    font-size: 0.95rem;
-    line-height: 1.65;
-    margin-bottom: 0.5rem;
+    margin: clamp(2rem, 7vw, 4.25rem) 0 clamp(2rem, 6vw, 3.25rem);
+    display: grid;
+    grid-template-columns: 1fr 26%;
+    column-gap: 6%;
+    align-items: center;
   }
-
-  .links {
-    margin-bottom: 2rem;
-    font-size: 0.9rem;
+  .intro img {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 55% center;
+    border-radius: 4px;
   }
-
-  .links a {
-    text-decoration: none;
-    color: var(--text-muted);
-  }
-
-  .links a:hover {
-    color: var(--heading-color);
-  }
-
-  .writing h2 {
-    font-size: 0.75rem;
+  h1, h2 {
+    font-family: Georgia, 'Times New Roman', serif;
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 1rem;
-    color: var(--text-muted);
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  .posts {
-    list-style: none;
-    padding: 0;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    text-wrap: balance;
     margin: 0;
+    border: 0;
+    padding: 0;
   }
-
-  .posts li {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding: 0.3rem 0;
-    gap: 1rem;
-  }
-
-  .posts a {
-    text-decoration: none;
-    flex: 1;
+  h1 { font-size: clamp(2.1rem, 6.2vw, 3.35rem); }
+  h2 { font-size: 2rem; }
+  .intro p { margin: 1rem 0 0.5rem; line-height: 1.6; font-size: 1.0625rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 3vw, 1.5rem); }
+  .links a, .heading a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-size: 0.95rem;
+    color: var(--accent);
+    font-weight: 500;
   }
-
-  .posts a:hover {
-    text-decoration: underline;
+  .heading { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.6rem; border-bottom: 1px solid var(--heading-color); }
+  .posts { list-style: none; padding: 0; margin: 0; }
+  .posts li { margin: 0; padding: 0; border-bottom: 1px solid var(--border); }
+  .posts a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.875rem 0;
+    text-decoration: none;
+    font-size: 1.0625rem;
+    line-height: 1.45;
   }
-
-  .year {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-  }
-
-  @media screen and (min-width: 800px) {
-    .home {
-      padding-top: 3rem;
-    }
-  }
-
-  /* Mobile optimizations */
-  @media screen and (max-width: 600px) {
-    .home {
-      padding: 1.5rem 1rem 0;
-    }
-
-    .intro {
-      font-size: 0.9rem;
-    }
-
-    .links {
-      font-size: 0.85rem;
-    }
-
-    .posts a {
-      font-size: 0.9rem;
-    }
-  }
-
-  @media screen and (max-width: 480px) {
-    .home {
-      padding: 1.25rem 0.875rem 0;
-    }
-
-    .intro {
-      font-size: 0.875rem;
-    }
-
-    .posts li {
-      padding: 0.25rem 0;
-    }
+  .posts a:hover span, .posts a:focus-visible span { color: var(--accent); text-decoration: underline; }
+  time { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: 0.9rem; }
+  @media (max-width: 620px) {
+    .intro { grid-template-columns: 1fr clamp(4.25rem, 20vw, 6rem); column-gap: 1rem; }
+    .intro img { grid-row: 1; aspect-ratio: 1; }
+    .intro p, .links { grid-column: 1 / -1; }
+    h1 { font-size: clamp(2rem, 9vw, 2.5rem); }
+    h2 { font-size: 1.75rem; }
+    .intro p, .posts a { font-size: 1rem; }
+    .links { justify-content: space-between; column-gap: 0.5rem; }
+    .links a { font-size: 0.9rem; }
   }
 </style>

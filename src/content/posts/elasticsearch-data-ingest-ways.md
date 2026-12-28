@@ -79,7 +79,7 @@ response = es_client.index(index="data-ingest", id=1, body=sample)
 
 There is an added advantage to using beats as they set up the much-needed indices, Index Lifecycle policies, adds meta data. Each of these beats offers different supported data ingestion input types.
 
-> **Tip:** I've written a blog about [ILM](https://aravind.dev/elastic-ilm-test/), do read if you are new and want to get started with ILM. 
+> **Tip:** I've written a blog about [ILM](https://aravind.dev/elastic-ilm-test), do read if you are new and want to get started with ILM.
 
 Use beats if there is no beats module for the data source that you want to ship. For example, it could happen mostly for logs. Say you have application-specific logging, which might be custom to your organization. Then, you could use Filebeat to ship that logs.
 

@@ -1,42 +1,35 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
-  const pages = await getCollection('pages');
   const guides = await getCollection('guides');
   const presentations = await getCollection('presentations');
-
-  const allContent = [
-    ...posts.map(entry => ({ params: { slug: entry.slug }, props: { entry, type: 'posts' } })),
-    ...pages.map(entry => ({ params: { slug: entry.slug }, props: { entry, type: 'pages' } })),
-    ...guides.map(entry => ({ params: { slug: entry.slug }, props: { entry, type: 'guides' } })),
-    ...presentations.map(entry => ({ params: { slug: entry.slug }, props: { entry, type: 'presentations' } })),
-  ];
-
-  return allContent;
+  return [...posts, ...guides, ...presentations].map(entry => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
 }
 
 type Props = {
-  entry: CollectionEntry<'posts'> | CollectionEntry<'pages'> | CollectionEntry<'guides'> | CollectionEntry<'presentations'>;
-  type: string;
+  entry: CollectionEntry<'posts' | 'guides' | 'presentations'>;
 };
 
-const { entry, type } = Astro.props;
-const { Content } = await entry.render();
+const { entry } = Astro.props;
+const { Content } = await render(entry);
 
 const title = `${entry.data.title} - Aravind Putrevu`;
-const description = entry.data.title;
+const description = entry.data.description || entry.data.title;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} image={entry.data.thumbnail} noindex={entry.collection === 'posts' && entry.data.hidden}>
   <article class="container">
     <header class="article-header">
       <h1>{entry.data.title}</h1>
       {'date' in entry.data && entry.data.date && (
-        <time>{entry.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+        <time>{entry.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })}</time>
       )}
       {'tags' in entry.data && entry.data.tags && (
         <div class="tags">

@@ -28,6 +28,7 @@ const timeline = [
 <BaseLayout title="About - Aravind Putrevu" description="About Aravind Putrevu">
   <div class="about">
     <section class="intro">
+      <h1>About</h1>
       <p>
         I believe technology can help change human lives in a positive way.
         I'm passionate about helping developers succeed in their quest for building new things.
@@ -38,7 +39,7 @@ const timeline = [
     </section>
 
     <section class="timeline">
-      {timeline.map((item, index) => (
+      {timeline.map((item) => (
         <div class="timeline-item">
           <span class="year">{item.year}</span>
           <div class="content">

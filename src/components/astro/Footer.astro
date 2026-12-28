@@ -24,9 +24,9 @@ const lastUpdated = `${months[currentDate.getMonth()]} ${currentDate.getFullYear
   }
 
   .footer-inner {
-    max-width: 800px;
+    max-width: var(--page-width);
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -35,14 +35,17 @@ const lastUpdated = `${months[currentDate.getMonth()]} ${currentDate.getFullYear
   .footer-nav {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 0.25rem 1.25rem;
+    flex-wrap: wrap;
   }
 
   .footer-nav a {
     font-size: 0.95rem;
     color: var(--text-muted);
     text-decoration: none;
-    transition: color 0.15s ease;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
   }
 
   .footer-nav a:hover {
@@ -61,7 +64,7 @@ const lastUpdated = `${months[currentDate.getMonth()]} ${currentDate.getFullYear
     }
 
     .footer-nav {
-      gap: 1rem;
+      column-gap: 0.875rem;
     }
 
     .footer-nav a,

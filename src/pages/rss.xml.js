@@ -12,11 +12,12 @@ export async function GET(context) {
     title: 'Aravind Putrevu',
     description: 'Helping developers solve their problems!',
     site: context.site,
+    trailingSlash: false,
     items: sortedPosts.slice(0, 30).map((post) => ({
       title: post.data.title,
       pubDate: post.data.date,
       description: post.data.description || '',
-      link: `/${post.slug}/`,
+      link: `/${post.id}`,
     })),
     customData: `<language>en-us</language>`,
   });

@@ -4,7 +4,7 @@ Personal website and blog built with [Astro](https://astro.build).
 
 ## Tech Stack
 
-- **Framework:** Astro 4
+- **Framework:** Astro 7
 - **Styling:** Vanilla CSS (Brutalist theme)
 - **Content:** Markdown + Astro components
 - **Deployment:** Firebase Hosting
@@ -12,15 +12,18 @@ Personal website and blog built with [Astro](https://astro.build).
 
 ## Quick Start
 
+Use Node 24 and npm.
+
 ```bash
 # Install dependencies
-npm install
+npm ci --ignore-scripts
 
 # Start dev server (http://localhost:4321)
 npm run dev
 
 # Build for production
 npm run build
+npm test
 
 # Preview production build
 npm run preview
@@ -62,11 +65,13 @@ Content here...
 
 Push to `main` triggers automatic deployment to Firebase Hosting via GitHub Actions.
 
-**Branch previews:** Push to any branch to get a preview deployment.
+The workflow builds and tests the static site without Firebase credentials. A separate job deploys only the tested output. Non-main branch pushes get a seven-day preview. Dependabot pushes only run checks.
+
+The SVG optimizer uses scoped overrides for `css-select` and `css-what` to pull in patched selector and DOM utilities. Revisit these when SVGO updates its dependency ranges. The test suite covers SVG style handling.
 
 ## Local Development
 
-The site uses a brutalist design with light/dark mode support. Dark mode styles are in `public/dark.css` and loaded dynamically.
+The site uses a brutalist design with light/dark mode support. Theme colors are in `src/style.css`. The switch in `public/theme.js` honors the system theme until the reader chooses a preference.
 
 ## License
 

@@ -12,30 +12,30 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "postinstall": "astro sync"
+    "test": "node --test tests/site.test.mjs"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.23.4"
   },
   "dependencies": {
-    "@astrojs/mdx": "^3.1.8",
-    "@astrojs/react": "^3.6.2",
-    "@astrojs/rss": "^4.0.9",
-    "@astrojs/sitemap": "^3.2.1",
-    "astro": "^4.16.14",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "prettier": "^3.3.3",
-    "prettier-plugin-astro": "^0.14.1",
-    "typescript": "^5.6.3"
+    "@astrojs/check": "^0.9.12",
+    "prettier": "^3.6.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "~5.9.3"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/aravindputrevu/aravind.dev"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }

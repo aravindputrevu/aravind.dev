@@ -1,35 +1,67 @@
-# Deploy to Firebase Hosting on merge to main branch
-name: Deploy to Production
+name: Firebase Hosting
 
 on:
   push:
-    branches:
-      - main
+    branches: ['**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosting-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  build_and_deploy:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build Astro site
-        run: npm run build
-
-      - name: Deploy to Firebase Hosting
-        uses: FirebaseExtended/action-hosting-deploy@v0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          repoToken: '${{ secrets.GITHUB_TOKEN }}'
-          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_TEST_713FA }}'
-          channelId: live
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm test
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: website
+          path: dist/
+          if-no-files-found: error
+          retention-days: 2
+
+  deploy:
+    needs: build
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /firebase.json
+            /.firebaserc
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: website
+          path: dist
+      - name: Deploy tested site
+        id: hosting
+        uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0.12.0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TEST_713FA }}
           projectId: test-713fa
           target: aravind-dev
+          channelId: ${{ github.ref == 'refs/heads/main' && 'live' || format('preview-{0}', github.run_id) }}
+          firebaseToolsVersion: '15.39.0'
+          expires: 7d
+          disableComment: true
+      - name: Show Hosting URL
+        env:
+          HOSTING_URL: ${{ steps.hosting.outputs.details_url }}
+        run: printf '%s\n' "$HOSTING_URL" >> "$GITHUB_STEP_SUMMARY"

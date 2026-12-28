@@ -1,166 +1,58 @@
 ---
-// Navigation component - Brutalist style
+interface Props { path: string }
+const { path } = Astro.props;
+const links = [
+  { href: '/blog', label: 'Writing' },
+  { href: '/archive', label: 'Archive' },
+  { href: '/about', label: 'About' },
+];
 ---
 
-<nav class="navbar" aria-label="Main navigation">
-  <div class="container">
-    <div class="flex">
-      <div>
-        <a href="/" class="brand" aria-label="Aravind Putrevu - Home">
-          Aravind Putrevu
-        </a>
-      </div>
-      <div class="flex nav-links">
-        <a href="/blog">Writing</a>
-        <a href="/archive">Archive</a>
-        <a href="/about">About</a>
-        <button id="dark-mode-button" aria-label="Toggle dark mode" title="Toggle dark mode">●</button>
-      </div>
-    </div>
+<nav class="masthead" aria-label="Main navigation">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Aravind Putrevu, home">AP<span>.</span></a>
+    {links.map(({ href, label }) => (
+      <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+    ))}
+    <button id="dark-mode-button" type="button" aria-label="Dark mode" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="moon" d="M20.7 14.4a9 9 0 0 1-11.1-11A9 9 0 1 0 20.7 14.4Z" />
+        <g class="sun">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+        </g>
+      </svg>
+    </button>
   </div>
 </nav>
 
-<script is:inline>
-  (function() {
-    const btn = document.getElementById('dark-mode-button');
-    if (!btn) return;
-
-    // Update button icon based on current theme
-    function updateIcon() {
-      const isDark = document.documentElement.classList.contains('dark');
-      btn.textContent = isDark ? '○' : '●';
-    }
-
-    // Set initial icon
-    updateIcon();
-
-    // Handle click
-    btn.addEventListener('click', function() {
-      if (typeof window.toggleTheme === 'function') {
-        window.toggleTheme();
-        updateIcon();
-      }
-    });
-  })();
-</script>
-
 <style>
-  .navbar {
-    border-bottom: 1px solid var(--border);
-    background: var(--background);
-    box-shadow: none;
-  }
-
-  .navbar .flex {
-    justify-content: space-between;
+  .masthead { border-bottom: 1px solid var(--border); }
+  .bar {
+    max-width: var(--page-width);
+    margin: auto;
+    display: flex;
     align-items: center;
-    flex-wrap: nowrap;
+    min-height: 4.5rem;
+    gap: clamp(0.75rem, 3.5vw, 2rem);
+    font-size: clamp(0.875rem, 3.7vw, 1rem);
   }
-
-  .navbar a {
-    text-decoration: none;
-    color: var(--font-color);
-  }
-
-  .navbar a:hover {
-    opacity: 0.7;
-  }
-
-  .navbar a.brand {
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    text-decoration: none;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .navbar a.brand:hover {
-    text-decoration: none;
-  }
-
-  .nav-links {
-    gap: 1.5rem;
-  }
-
-  .nav-links a {
-    font-weight: 400;
-  }
-
-  #dark-mode-button {
-    background: none;
-    border: none;
+  a { color: inherit; text-decoration: none; padding: 0.75rem 0; }
+  a:hover, a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); }
+  .brand { margin-right: auto; font: bold 1.7rem/1 Georgia, serif; letter-spacing: -0.04em; }
+  .brand span, .brand:hover, button:hover { color: var(--accent); }
+  .brand:hover { text-decoration: none; }
+  button {
+    color: inherit;
     cursor: pointer;
-    font-size: 1rem;
-    color: var(--font-color);
-    padding: 0.25rem;
+    background: transparent;
+    border: 0;
+    width: 44px;
+    height: 44px;
+    margin-right: -12px;
+    padding: 12px;
   }
-
-  #dark-mode-button:hover {
-    opacity: 0.7;
-  }
-
-  /* Mobile touch targets */
-  @media screen and (max-width: 600px) {
-    .nav-links {
-      gap: 0.5rem;
-    }
-
-    .nav-links a {
-      padding: 0.4rem;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      font-size: 0.85rem;
-    }
-
-    #dark-mode-button {
-      min-width: 44px;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-  }
-
-  @media screen and (max-width: 480px) {
-    .nav-links {
-      gap: 0.25rem;
-    }
-
-    .nav-links a {
-      padding: 0.3rem;
-      font-size: 0.8rem;
-    }
-
-    .navbar a.brand {
-      font-size: 0.9rem;
-    }
-
-    #dark-mode-button {
-      min-width: 40px;
-      min-height: 40px;
-      padding: 0;
-    }
-  }
-
-  @media screen and (max-width: 375px) {
-    .nav-links {
-      gap: 0.15rem;
-    }
-
-    .nav-links a {
-      padding: 0.25rem;
-      font-size: 0.75rem;
-    }
-
-    .navbar a.brand {
-      font-size: 0.85rem;
-    }
-
-    #dark-mode-button {
-      min-width: 36px;
-      min-height: 36px;
-      font-size: 0.9rem;
-    }
-  }
+  button[aria-pressed=true] .moon, button[aria-pressed=false] .sun { display: none; }
+  @media (max-width: 500px) { .bar { min-height: 3.75rem; } }
+  @media print { .masthead { display: none; } }
 </style>

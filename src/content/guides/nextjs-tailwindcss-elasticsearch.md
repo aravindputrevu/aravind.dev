@@ -18,7 +18,7 @@ tags:
 
 ---
 
-In this tutorial, we will build a simple search engine using [Elasticsearch](elastic.co/elasticsearch), [Next.js](https://nextjs.org/), and [TailwindCSS](https://tailwindcss.com/). 
+In this tutorial, we will build a simple search engine using [Elasticsearch](https://www.elastic.co/elasticsearch), [Next.js](https://nextjs.org/), and [TailwindCSS](https://tailwindcss.com/).
 
 I want to build a search engine with React-based application and frankly window-shopped a lot of JS frameworks, finally settling on _Next.js_. 
 

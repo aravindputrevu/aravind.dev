@@ -12,7 +12,7 @@ const sortedPosts = allPosts.sort((a, b) => {
 
 // Group posts by year
 const postsByYear = sortedPosts.reduce((acc, post) => {
-  const year = post.data.date.getFullYear();
+  const year = post.data.date.getUTCFullYear();
   if (!acc[year]) {
     acc[year] = [];
   }
@@ -38,9 +38,9 @@ const years = Object.keys(postsByYear).sort((a, b) => Number(b) - Number(a));
           {postsByYear[Number(year)].map((post) => (
             <li>
               <span class="post-date">
-                {post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                {post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' })}
               </span>
-              <a href={`/${post.slug}`}>{post.data.title}</a>
+              <a href={`/${post.id}`}>{post.data.title}</a>
             </li>
           ))}
         </ul>

@@ -39,7 +39,7 @@ Somethings to remember
 #### Prerequisites: 
 
 - Create a free Elastic Cloud account [here](https://cloud.elastic.co/registration).  Spin up an Observability deployment with a warm tier → launch Kibana → Head to "Dev Tools" in the left menu. Refer to screenshots [here](#elastic-cloud-account-creation  ).
-- We'll be using Data streams. If you are new to the concept, please refer to [data streams blog post](https://aravind.dev/elastic-data-stream/). Data streams are nothing but Elasticsearch aliases with superpowers with hidden auto-generated indices backing them.
+- We'll be using Data streams. If you are new to the concept, please refer to [data streams blog post](https://aravind.dev/elastic-data-stream). Data streams are nothing but Elasticsearch aliases with superpowers with hidden auto-generated indices backing them.
 
 
 Alternatively, you can [download](https://elastic.co/downloads/elasticsearch) and build a two-node Elasticsearch cluster with a `node.role`mapped as `data_hot` and `data_warm` and [spin a Kibana](https://elastic.co/downloads/kibana) optionally if you want to try the ILM UI.
@@ -91,7 +91,7 @@ GET _ilm/policy/my-ilm-policy
 
 Data stream needs a matching index template to create a data stream and hidden backing indices. Also, even if you apply ILM policy to an index, it is good to do it via an index template.
 
-Below, we create an Index template; notice the ILM policy attached as part of Index settings. You can also see, the [composable index templates](https://aravind.dev/everything-index-elastic/#templates) `logs-mappings` and `logs-settings`.
+Below, we create an Index template; notice the ILM policy attached as part of Index settings. You can also see, the [composable index templates](https://aravind.dev/everything-index-elastic#templates) `logs-mappings` and `logs-settings`.
 
 ```json
 PUT _index_template/my-index-template

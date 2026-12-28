@@ -3,9 +3,12 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://www.aravind.dev',
+  site: 'https://aravind.dev',
+  trailingSlash: 'never',
+  build: { format: 'file', inlineStylesheets: 'never' },
   integrations: [
-    sitemap(),
+    // This unlisted article is linked directly from two published guides.
+    sitemap({ filter: (url) => new URL(url).pathname !== '/elastic-cloud-apm' }),
   ],
   markdown: {
     shikiConfig: {

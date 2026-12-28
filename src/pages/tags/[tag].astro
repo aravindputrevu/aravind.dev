@@ -5,7 +5,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.hidden);
   const guides = await getCollection('guides');
-  const allContent = [...posts, ...guides];
+  const presentations = await getCollection('presentations');
+  const allContent = [...posts, ...guides, ...presentations];
 
   // Collect all unique tags
   const allTags = new Set<string>();
@@ -45,9 +46,9 @@ const displayTag = tag.charAt(0).toUpperCase() + tag.slice(1);
     <ul class="posts">
       {sortedContent.map((entry) => (
         <li>
-          <a href={`/${entry.slug}`}>{entry.data.title}</a>
+          <a href={`/${entry.id}`}>{entry.data.title}</a>
           {entry.data.date && (
-            <span class="year">{new Date(entry.data.date).getFullYear()}</span>
+            <span class="year">{new Date(entry.data.date).getUTCFullYear()}</span>
           )}
         </li>
       ))}

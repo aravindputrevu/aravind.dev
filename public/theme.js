@@ -1,24 +1,31 @@
 // Set the theme before the page paints. The switch still works without storage.
 (() => {
-  let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  let preference;
   try {
-    const preference = localStorage.getItem('theme');
-    if (preference) dark = preference === 'dark';
+    preference = localStorage.getItem('theme');
   } catch { /* Storage can be disabled. */ }
 
-  const root = document.documentElement;
-  root.classList.toggle('dark', dark);
+  function applyTheme() {
+    const dark = preference ? preference === 'dark' : system.matches;
+    document.documentElement.classList.toggle('dark', dark);
+    document.getElementById('dark-mode-button')?.setAttribute('aria-pressed', String(dark));
+  }
+
+  applyTheme();
   document.addEventListener('DOMContentLoaded', () => {
     const button = document.getElementById('dark-mode-button');
     if (!button) return;
+    if (!preference) system.addEventListener('change', applyTheme);
+    applyTheme();
     button.hidden = false;
-    button.setAttribute('aria-pressed', String(dark));
     button.addEventListener('click', () => {
-      dark = root.classList.toggle('dark');
-      button.setAttribute('aria-pressed', String(dark));
+      system.removeEventListener('change', applyTheme);
+      preference = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme();
       try {
-        localStorage.setItem('theme', dark ? 'dark' : 'light');
-      } catch { /* Keep the session theme. */ }
+        localStorage.setItem('theme', preference);
+      } catch { /* Keep the page preference. */ }
     });
   });
 })();
